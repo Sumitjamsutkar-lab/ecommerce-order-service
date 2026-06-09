@@ -1,0 +1,16 @@
+server:
+  port: 8083
+           
+spring:
+  application:
+    name: order-service
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/orderdb
+    username: root
+    password: Java@Sql2519
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+      show-sql: true
