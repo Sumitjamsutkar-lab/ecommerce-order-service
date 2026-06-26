@@ -28,7 +28,7 @@ public class OrderController {
 	@GetMapping("/test/{id}")
 	public ProductDTO testFeign(@PathVariable Long id) {
 
-		return productClient.getProductById(id);
+		return orderService.getProduct(id);
 	}
 
 	@PostMapping("/place")

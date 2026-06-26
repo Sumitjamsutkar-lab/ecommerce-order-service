@@ -10,7 +10,20 @@ spring:
     username: root
     password: Java@Sql2519
 
+  kafka:
+    bootstrap-servers: localhost:9092
+
   jpa:
     hibernate:
       ddl-auto: update
       show-sql: true
+
+  resilience4j:
+    circuitbreaker:
+      instances:
+        productService:
+          sliding-window-size: 5
+          minimum-number-of-calls: 5
+          failure-rate-threshold: 50
+          wait-duration-in-open-state: 10s
+          permitted-number-of-calls-in-half-open-state: 2
